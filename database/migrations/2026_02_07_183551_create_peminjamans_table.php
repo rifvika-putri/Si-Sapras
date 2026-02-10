@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up()
+{
+    Schema::create('peminjamans', function (Blueprint $table) {
+        $table->id();
+        $table->string('kode_peminjaman')->unique();
+        $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+        $table->foreignId('barang_id')->constrained('barangs')->onDelete('cascade');
+        $table->integer('jumlah_pinjam');
+        $table->dateTime('tgl_pinjam');
+        $table->dateTime('tgl_kembali_seharusnya');
+        $table->dateTime('tgl_kembali_sebenarnya')->nullable();
+        $table->enum('status', ['pending', 'dipinjam', 'kembali', 'ditolak'] )->default('pending');
+        $table->text('keperluan');
+        $table->string('kondisi_pinjam');
+        $table->string('kondisi_kembali')->nullable();
+        $table->timestamps();
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('peminjamans');
+    }
+};
